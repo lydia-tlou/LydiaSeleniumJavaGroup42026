@@ -11,7 +11,7 @@ public class ReadFromDataBase {
     public static String getPassword;
 
 
-    @Test
+
     public static void dbConnection(){
 
         String dbUrl = "jdbc:mysql://102.222.124.22:3306/ndosian6b8b7_teaching";
@@ -21,7 +21,7 @@ public class ReadFromDataBase {
 
         try (Connection connection = DriverManager.getConnection(dbUrl,dbUsername,dbPassword)) {
             try (Statement statement = connection.createStatement();
-                 ResultSet resultSet = statement.executeQuery("SELECT * FROM UsersLydia WHERE ID = 1")) {
+                 ResultSet resultSet = statement.executeQuery("SELECT * FROM UsersLydia WHERE ID = 3")) {
 
                 while (resultSet.next()) {
                     getUsername = resultSet.getString("email");
