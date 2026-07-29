@@ -18,7 +18,7 @@ public class extentReportManager implements ITestListener {
 
     private static ExtentSparkReporter sparkReporter; // UI of the report
     private static ExtentReports extent; // populate common information in the report
-    private static ExtentTest test; // creates test case in the report
+    private static ExtentTest test; // creates ReadFromDataBase case in the report
 
 
 
