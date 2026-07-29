@@ -9,6 +9,9 @@ import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
 import org.testng.annotations.Test;
+import utils.TakeScreenshots;
+
+import static utils.Base.driver;
 
 public class extentReportManager implements ITestListener {
 
@@ -40,14 +43,17 @@ public class extentReportManager implements ITestListener {
             test = extent.createTest(result.getName());
             test.log(Status.FAIL, "Test Case  " + result.getMethod().getMethodName() + "has failed");
             test.log(Status.FAIL, result.getThrowable());
+            test.addScreenCaptureFromBase64String(TakeScreenshots.getSnapshotBase64(driver),result.getName());
         }
 
     @Override
         public void onTestSuccess(ITestResult result){
             test = extent.createTest(result.getName());
             test.log(Status.PASS, "Test Case  " + result.getMethod().getMethodName());
+            test.addScreenCaptureFromBase64String(TakeScreenshots.getSnapshotBase64(driver),result.getName());
 
-        }
+
+    }
 
     @Override
         public void onTestSkipped(ITestResult result) {
