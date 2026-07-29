@@ -35,23 +35,27 @@ public class extentReportManager implements ITestListener {
 
     }
 
+    @Override
         public void onTestFailure(ITestResult result){
             test = extent.createTest(result.getName());
             test.log(Status.FAIL, "Test Case  " + result.getMethod().getMethodName() + "has failed");
             test.log(Status.FAIL, result.getThrowable());
         }
 
+    @Override
         public void onTestSuccess(ITestResult result){
             test = extent.createTest(result.getName());
             test.log(Status.PASS, "Test Case  " + result.getMethod().getMethodName());
 
         }
 
+    @Override
         public void onTestSkipped(ITestResult result) {
             test = extent.createTest(result.getName());
             test.log(Status.SKIP, "Test Case  " + result.getMethod().getMethodName());
         }
 
+    @Override
         public void onFinish(ITestContext context) {
             extent.flush();
 
