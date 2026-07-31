@@ -14,5 +14,14 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+
+      - name: Build and Run Tests
+        run: mvn clean test -DHeadless=true
+
 
 

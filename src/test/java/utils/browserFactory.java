@@ -1,5 +1,6 @@
 package utils;
 
+import org.openqa.selenium.Dimension;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -18,7 +19,7 @@ public class BrowserFactory {
         if (browserChoice.equalsIgnoreCase("cHroMe")){
             ChromeOptions options = new ChromeOptions();
             options.addArguments("--incognito");
-            //options.addArguments("--headless=new");
+            options.addArguments("--headless=new");
             driver = new ChromeDriver(options);
 
         }else if (browserChoice.equalsIgnoreCase("Firefox")){
@@ -33,6 +34,7 @@ public class BrowserFactory {
 
         driver.manage().window().maximize();
         driver.get(url);
+        driver.manage().window().setSize(new Dimension(1920,1080));
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
 
 

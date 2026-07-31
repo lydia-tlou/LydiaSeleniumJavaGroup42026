@@ -10,7 +10,7 @@ public class Base {
 
     static final BrowserFactory factory = new BrowserFactory();
 
-    public static final WebDriver driver = factory.launchBrowser("chrome","https://ndosisimplifiedautomation.vercel.app/");
+    public static final WebDriver driver = factory.launchBrowser("edge","https://ndosisimplifiedautomation.vercel.app/");
 
     public HomePage homePage = new HomePage(driver);
 
