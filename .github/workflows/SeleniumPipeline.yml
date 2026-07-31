@@ -1,0 +1,8 @@
+name: Selenium Pipeline
+
+on:
+  push:
+    branches: [Lydia_Playground]
+  pull_request:
+    branches: [Lydia_Playground]
+
