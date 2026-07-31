@@ -6,3 +6,13 @@ on:
   pull_request:
     branches: [Lydia_Playground]
 
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+
