@@ -3,8 +3,14 @@ package testRunners;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
+import pages.DashboardPage;
+import pages.HomePage;
+import pages.LoginPage;
 import testdata.ReadFromDataBase;
 import utils.Base;
+
+
+
 
 public class NdosiWebsiteTests extends Base {
 
@@ -18,6 +24,7 @@ public class NdosiWebsiteTests extends Base {
     @Test(priority = 1)
     public void verifyHomeContentTest(){
         homePage.verifyHomeScreenContent();
+
     }
 
     @Test(priority = 2)
@@ -41,3 +48,5 @@ public class NdosiWebsiteTests extends Base {
 
 
 }
+
+
