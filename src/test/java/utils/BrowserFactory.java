@@ -17,9 +17,14 @@ public class BrowserFactory {
     public static WebDriver launchBrowser(String browserChoice, String url){
 
         if ("Chrome".equalsIgnoreCase(browserChoice)){
+
             ChromeOptions options = new ChromeOptions();
+
             options.addArguments("--incognito");
             options.addArguments("--headless=new");
+            options.addArguments("--no-sandbox");
+            options.addArguments("--disable-dev-shm-usage");
+
             driver = new ChromeDriver(options);
 
         }else if ("Firefox".equalsIgnoreCase(browserChoice)){

@@ -20,7 +20,7 @@ public class Base {
 
     @BeforeClass
     public void setUpBrowser() {
-        driver = BrowserFactory.launchBrowser("edge", "https://ndosisimplifiedautomation.vercel.app/");
+        driver = BrowserFactory.launchBrowser("chrome", "https://ndosisimplifiedautomation.vercel.app/");
 
          homePage = new HomePage(driver);
          loginPage = new LoginPage(driver);
