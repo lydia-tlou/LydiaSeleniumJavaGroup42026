@@ -24,7 +24,8 @@ jobs:
 
 
       - name: Build and Run Tests
-        run: mvn clean test -DHeadless=true
+        run: mvn clean test -DHeadless=true -Dtest.username="${{ secrets.TEST_USERNAME}}"
+        env: DB_PASSWORD ${{ secrets.DB_PASSWORD }}
 
 
       - name: Upload Selenium Report
