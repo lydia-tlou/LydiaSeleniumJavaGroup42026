@@ -16,16 +16,16 @@ public class BrowserFactory {
 
     public static WebDriver launchBrowser(String browserChoice, String url){
 
-        if (browserChoice.equalsIgnoreCase("cHroMe")){
+        if ("Chrome".equalsIgnoreCase(browserChoice)){
             ChromeOptions options = new ChromeOptions();
             options.addArguments("--incognito");
             options.addArguments("--headless=new");
             driver = new ChromeDriver(options);
 
-        }else if (browserChoice.equalsIgnoreCase("Firefox")){
+        }else if ("Firefox".equalsIgnoreCase(browserChoice)){
             driver = new FirefoxDriver();
 
-        }else if (browserChoice.equalsIgnoreCase("Safari")){
+        }else if ("Safari".equalsIgnoreCase(browserChoice)){
             driver = new SafariDriver();
 
         }else {
