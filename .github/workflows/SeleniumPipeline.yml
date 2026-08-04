@@ -29,6 +29,15 @@ jobs:
         run: mvn clean test -DHeadless=true -Dtest.username="${{ secrets.TEST_USERNAME}}" -Dtest.password="${{ secrets.TEST_PASSWORD }}"
 
 
+      - name: Upload Selenium Test Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selenium-test-report
+          path: target/surefire-reports
+
+
+
       - name: Upload Selenium Report
         if: always()
         uses: actions/upload-artifact@v4
